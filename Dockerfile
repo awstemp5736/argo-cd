@@ -97,7 +97,7 @@ FROM --platform=$BUILDPLATFORM docker.io/library/node:23.0.0@sha256:9d09fa506f5b
 WORKDIR /src
 COPY ["ui/package.json", "ui/yarn.lock", "./"]
 
-RUN yarn install --network-timeout 200000 && \
+RUN yarn install --frozen-lockfile --network-timeout 200000 && \
     yarn cache clean
 
 COPY ["ui/", "."]
